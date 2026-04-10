@@ -1,262 +1,520 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<title>Evolución de las Redes</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolución de las Redes - Grupo 1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<style>
-body {
-    margin: 0;
-    font-family: 'Segoe UI', sans-serif;
-    background: linear-gradient(120deg, #1e3c72, #2a5298);
-    color: white;
-}
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(120deg, #1e3c72, #2a5298);
+            color: white;
+            min-height: 100vh;
+        }
 
-/* Título */
-header {
-    text-align: center;
-    padding: 30px;
-    font-size: 30px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
+        /* Título principal */
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
 
-/* Línea de tiempo */
-.timeline {
-    display: flex;
-    overflow-x: auto;
-    padding: 20px;
-    gap: 20px;
-}
+        h1 {
+            text-align: center;
+            padding: 20px;
+            font-size: 1.8rem;
+            margin-top: 40px;
+        }
 
-/* Tarjetas */
-.card {
-    min-width: 250px;
-    background: rgba(255,255,255,0.1);
-    border-radius: 20px;
-    padding: 20px;
-    cursor: pointer;
-    transition: 0.4s;
-    backdrop-filter: blur(10px);
-    position: relative;
-}
+        /* Línea de tiempo */
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            justify-content: center;
+        }
 
-.card:hover {
-    transform: translateY(-10px) scale(1.05);
-    background: rgba(255,255,255,0.2);
-}
+        /* Tarjetas */
+        .card {
+            width: 250px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
 
-/* Año */
-.year {
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
+        .card:hover {
+            transform: translateY(-10px) scale(1.05);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.37);
+        }
 
-/* Contenido oculto */
-.content {
-    display: none;
-    font-size: 14px;
-    margin-top: 10px;
-    line-height: 1.5;
-}
+        /* Nombre/Año */
+        .year {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #00c6ff;
+        }
 
-/* Botón */
-button {
-    margin-top: 10px;
-    padding: 5px 10px;
-    border: none;
-    border-radius: 10px;
-    background: #00c6ff;
-    color: white;
-    cursor: pointer;
-}
+        /* Contenido oculto */
+        .content {
+            display: none;
+            font-size: 0.95rem;
+            margin-top: 10px;
+            line-height: 1.6;
+            max-height: 300px;
+            overflow-y: auto;
+        }
 
-/* Animación */
-.fade {
-    animation: fadeIn 0.5s ease-in-out;
-}
+        .content h2 {
+            color: #00c6ff;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
 
-@keyframes fadeIn {
-    from {opacity: 0;}
-    to {opacity: 1;}
-}
+        .content ul, .content li {
+            margin-left: 15px;
+        }
 
-</style>
+        /* Botones */
+        button {
+            margin-top: 10px;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(45deg, #00c6ff, #0072ff);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px #00c6ff;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        /* Botón inicio */
+        .btn-tech {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 25px;
+            font-size: 1.1rem;
+        }
+
+        .btn-tech:hover {
+            transform: scale(1.1);
+        }
+
+        /* Animación fade */
+        .fade {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Pantalla de efecto */
+        #pantalla {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            background: radial-gradient(circle, rgba(0, 198, 255, 0.3), transparent);
+            pointer-events: none;
+            transition: 0.5s;
+            z-index: 999;
+        }
+
+        /* Presentación */
+        .presentacion {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .presentacion img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        /* Contenedor de botones */
+        .button-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+
+        .button-container a {
+            text-decoration: none;
+        }
+
+        /* Responsive - Tablets (768px) */
+        @media (max-width: 768px) {
+            header {
+                font-size: 2rem;
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 1.5rem;
+                padding: 15px;
+                margin-top: 20px;
+            }
+
+            .timeline {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .card {
+                width: 90%;
+                max-width: 350px;
+                padding: 15px;
+            }
+
+            .year {
+                font-size: 1rem;
+            }
+
+            .content {
+                font-size: 0.9rem;
+            }
+
+            button {
+                padding: 7px 12px;
+                font-size: 0.9rem;
+            }
+
+            .btn-tech {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+
+            .button-container {
+                gap: 8px;
+                padding: 15px;
+            }
+
+            .button-container a button {
+                width: 100%;
+                max-width: 150px;
+                font-size: 0.85rem;
+                padding: 8px 10px;
+            }
+        }
+
+        /* Responsive - Móviles pequeños (480px) */
+        @media (max-width: 480px) {
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            header {
+                font-size: 1.5rem;
+                padding: 15px 10px;
+                letter-spacing: 1px;
+            }
+
+            h1 {
+                font-size: 1.2rem;
+                padding: 10px;
+                margin-top: 15px;
+            }
+
+            .timeline {
+                gap: 10px;
+                padding: 10px;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 100%;
+                padding: 12px;
+                border-radius: 12px;
+            }
+
+            .card:hover {
+                transform: translateY(-5px) scale(1.02);
+            }
+
+            .year {
+                font-size: 0.95rem;
+                margin-bottom: 8px;
+            }
+
+            .content {
+                font-size: 0.85rem;
+                line-height: 1.5;
+                max-height: 250px;
+            }
+
+            .content h2 {
+                font-size: 0.95rem;
+                margin-bottom: 8px;
+            }
+
+            .content ul, .content li {
+                margin-left: 12px;
+            }
+
+            button {
+                margin-top: 8px;
+                padding: 6px 12px;
+                border-radius: 6px;
+                font-size: 0.85rem;
+            }
+
+            button:hover {
+                transform: scale(1.02);
+                box-shadow: 0 0 10px #00c6ff;
+            }
+
+            .btn-tech {
+                padding: 10px 15px;
+                font-size: 0.95rem;
+                margin: 15px auto;
+            }
+
+            .presentacion {
+                padding: 10px;
+            }
+
+            .presentacion img {
+                border-radius: 10px;
+                margin-bottom: 15px;
+            }
+
+            .button-container {
+                flex-direction: column;
+                gap: 8px;
+                padding: 10px;
+                margin-bottom: 30px;
+            }
+
+            .button-container a {
+                width: 100%;
+            }
+
+            .button-container a button {
+                width: 100%;
+                font-size: 0.9rem;
+                padding: 10px;
+            }
+        }
+
+        /* Responsive - Móviles muy pequeños (320px) */
+        @media (max-width: 320px) {
+            header {
+                font-size: 1.2rem;
+                padding: 10px 5px;
+                letter-spacing: 0.5px;
+            }
+
+            h1 {
+                font-size: 1rem;
+                padding: 8px;
+            }
+
+            .card {
+                padding: 10px;
+            }
+
+            .year {
+                font-size: 0.9rem;
+            }
+
+            button {
+                padding: 5px 10px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
-    <div class="presentacion"><img src="PAGINAS/presentacion.jpg" alt="Presenatción GRupo 1">
-
-
-<audio id="sonidoTech" preload="auto" src="audio_tecnologia.mp3" type="audio/mpeg"></audio>
-
-
-<button class="btn-tech" onclick="activarExperiencia()">
-🚀 Iniciar experiencia
-</button>
-
-<div id="pantalla"></div>
-
-<style>
-.btn-tech {
-    background: linear-gradient(45deg, #00c6ff, #0072ff);
-    border: none;
-    padding: 12px 25px;
-    border-radius: 15px;
-    color: white;
-    font-size: 18px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn-tech:hover {
-    transform: scale(1.1);
-    box-shadow: 0 0 15px #00c6ff;
-}
-
-#pantalla {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 0%;
-    background: radial-gradient(circle, rgba(0,198,255,0.3), transparent);
-    pointer-events: none;
-    transition: 0.5s;
-}
-</style>
-
-<script>
-function activarExperiencia() {
-    let audio = document.getElementById("sonidoTech");
-    let pantalla = document.getElementById("pantalla");
-
-    audio.addEventListener('click', () => {
-    audio.volume = 0.3;
-    audio.currentTime = 0;
-    audio.play().catch(error => {
-        console.log("error...",error)
-    });
-
-    })
-
-
-    pantalla.style.height = "100%";
-
-    setTimeout(() => {
-        pantalla.style.height = "0%";
-    }, 500);
-}
-</script>
-
-
-</div>
-
-
-<header>
-Redes 1
-</header>
-<Grupo 1>
-<br>
-<h1>Integrantes</h1><br>
-
-<div class="timeline">
-
-    <div class="card">
-        <div class="year">Cabrera Singh, Ma. Lorena del valle</div>
-    
-        <button onclick="toggle(this)">Ver más</button>
-        <div class="content">
-        <h2>Historia y Evolución de las Redes</h2><br>
-            • Concepto<br>
-            • Introducción<br>
-            • Evolución<br>
-            • Linea de Tiempo<br>
-            • Ventajas y Desventajas<br>
-            • Ejemplos<br>
-        </div>
-    </div>
-
-    <div class="card">
-        <div class="year">Escobar, Ricardo Miguel Ángel</div>
+    <!-- Sección de presentación -->
+    <div class="presentacion">
+        <img src="PAGINAS/presentacion.jpg" alt="Presentación Grupo 1">
         
-        <button onclick="toggle(this)">Ver más</button>
-        <div class="content">
-            <h2>Topología de Redes</h2><br>
-             • Concepto<br>
-             • Tipos de Topologías<br>
-             • Ventajas y Desventajas<br>
-             • Ejemplos<br>
-             
-        </div>
-    </div>
-
-    <div class="card">
-        <div class="year">Romano, Juan Pablo</div>
+        <!-- Elemento de audio mejorado -->
+        <audio id="sonidoTech" preload="auto">
+            <source src="audio_tecnologia.mp3" type="audio/mpeg">
+            Tu navegador no soporta el elemento de audio.
+        </audio>
         
-        <button onclick="toggle(this)">Ver más</button>
-        <div class="content">
-            <h2>Arquitectura de Redes</h2><br>
-            • Concepto<br>
-            • Elementos<br>        
-            • Tipos de Arquitectura de Red<br>
-            • Ventajas y Desventajas<br>
-            • Ejemplos<br>
+        <button class="btn-tech" onclick="activarExperiencia()">🚀 Iniciar experiencia</button>
+        <div id="pantalla"></div>
+    </div>
 
+    <!-- Encabezado principal -->
+    <header>🌐 Redes 1 - Grupo 1</header>
 
+    <h1>👥 Integrantes del Proyecto</h1>
+
+    <!-- Tarjetas de integrantes -->
+    <div class="timeline">
+        <div class="card">
+            <div class="year">Cabrera Singh, Ma. Lorena del valle</div>
+            <button onclick="toggle(this)">Ver más</button>
+            <div class="content">
+                <h2>📚 Historia y Evolución de las Redes</h2>
+                <ul>
+                    <li>Concepto</li>
+                    <li>Introducción</li>
+                    <li>Evolución</li>
+                    <li>Línea de Tiempo</li>
+                    <li>Ventajas y Desventajas</li>
+                    <li>Ejemplos</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="year">Escobar, Ricardo Miguel Ángel</div>
+            <button onclick="toggle(this)">Ver más</button>
+            <div class="content">
+                <h2>🔗 Topología de Redes</h2>
+                <ul>
+                    <li>Concepto</li>
+                    <li>Tipos de Topologías</li>
+                    <li>Ventajas y Desventajas</li>
+                    <li>Ejemplos</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="year">Romano, Juan Pablo</div>
+            <button onclick="toggle(this)">Ver más</button>
+            <div class="content">
+                <h2>🏗️ Arquitectura de Redes</h2>
+                <ul>
+                    <li>Concepto</li>
+                    <li>Elementos</li>
+                    <li>Tipos de Arquitectura de Red</li>
+                    <li>Ventajas y Desventajas</li>
+                    <li>Ejemplos</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="year">Romano, Reinaldo Carlos</div>
+            <button onclick="toggle(this)">Ver más</button>
+            <div class="content">
+                <h2>👥 Modelos de Red</h2>
+                <ul>
+                    <li><strong>Modelo Multiusuario</strong>
+                        <ul style="margin-top: 5px;">
+                            <li>Ventajas y Desventajas</li>
+                            <li>Ejemplos</li>
+                        </ul>
+                    </li>
+                    <li><strong>Cliente-Servidor</strong>
+                        <ul style="margin-top: 5px;">
+                            <li>Ventajas y Desventajas</li>
+                            <li>Ejemplos</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
         </div>
     </div>
 
-    <div class="card">
-        <div class="year">Romano, Reinaldo Carlos</div>
-        
-        <button onclick="toggle(this)">Ver más</button>
-        <div class="content">
-            • Modelo Multiusuario<br>
-            • Ventajas y Desventajas<br>
-            • Ejemplos<br><br>
+    <!-- Navegación principal -->
+    <h1>🌐 Mapa Interactivo de Redes</h1>
 
-            • Cliente-Servidor<br>
-            • Ventajas y Desventajas<br>
-            • Ejemplos<br>
-        </div>
+    <div class="button-container">
+        <a href="PAGINAS/ventajasvs-desv.html"><button>📖 Historia</button></a>
+        <a href="topologia.html"><button>🔗 Topología</button></a>
+        <a href="arquitectura.html"><button>🏗️ Arquitectura</button></a>
+        <a href="Modelo%20multiusuario.html" title="Modelo multiusuario"><button>👥 Multiusuario</button></a>
+        <a href="PAGINAS/cliente-servidor.html"><button>💻 Cliente-Servidor</button></a>
+        <a href="PAGINAS/conclusión.html"><button>✅ Conclusión</button></a>
     </div>
 
-   
+    <!-- Script para funcionalidad -->
+    <script>
+        // Toggle del contenido de las tarjetas
+        function toggle(btn) {
+            const content = btn.nextElementSibling;
+            content.classList.toggle("fade");
 
-   
-    </div>
+            if (content.style.display === "block") {
+                content.style.display = "none";
+                btn.innerText = "Ver más";
+            } else {
+                content.style.display = "block";
+                btn.innerText = "Ocultar";
+            }
+        }
 
-</div>
+        // Activar experiencia con efecto visual y reproducción de audio
+        function activarExperiencia() {
+            const audio = document.getElementById("sonidoTech");
+            const pantalla = document.getElementById("pantalla");
 
-<h1>🌐 Mapa Interactivo de Redes</h1>
+            // Validar que el elemento de audio exista
+            if (!audio) {
+                console.error("Elemento de audio no encontrado");
+                return;
+            }
 
-<a href="PAGINAS/ventajasvs-desv.html"><button>Historia</button></a>
-<a href="topologia.html"><button>Topología</button></a>
-<a href="arquitectura.html"><button>Arquitectura</button></a>
-<a href="Modelo multiusuario.html"><button>Multiusuario</button></a>
-<a href="PAGINAS/cliente-servidor.html"><button>Cliente-Servidor</button></a>
-<a href="PAGINAS/conclusión.html"><button>Conclusión</button></a>
+            // Configurar audio
+            audio.volume = 0.3;
+            audio.currentTime = 0;
 
-<br><br><br>
+            // Intentar reproducir el audio
+            const playPromise = audio.play();
 
+            if (playPromise !== undefined) {
+                playPromise
+                    .then(() => {
+                        console.log("Audio reproduciéndose correctamente");
+                    })
+                    .catch(error => {
+                        console.warn("No se pudo reproducir el audio:", error);
+                        // Mostrar mensaje alternativo si el audio falla
+                        alert("Audio no disponible o no permitido en este navegador");
+                    });
+            }
 
-
-<script>
-function toggle(btn) {
-    let content = btn.nextElementSibling;
-    content.classList.toggle("fade");
-
-    if (content.style.display === "block") {
-        content.style.display = "none";
-        btn.innerText = "Ver más";
-    } else {
-        content.style.display = "block";
-        btn.innerText = "Ocultar";
-    }
-}
-</script>
-
+            // Efecto visual
+            pantalla.style.height = "100%";
+            setTimeout(() => {
+                pantalla.style.height = "0%";
+            }, 500);
+        }
+    </script>
 </body>
 </html>
