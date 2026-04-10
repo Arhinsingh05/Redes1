@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Evolución de las Redes</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #1e3c72, #2a5298);
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 30px;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.timeline {
+    display: flex;
+    overflow-x: auto;
+    padding: 20px;
+    gap: 20px;
+}
+
+.card {
+    min-width: 260px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 20px;
+    cursor: pointer;
+    transition: 0.4s;
+    backdrop-filter: blur(10px);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255,255,255,0.2);
+}
+
+.year {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.content {
+    display: none;
+    font-size: 14px;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 10px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 10px;
+    background: #00c6ff;
+    color: white;
+    cursor: pointer;
+}
+
+.fade {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+🌐 Historia y Evolución de las Redes (Análisis Completo)
+</header>
+
+<div class="timeline">
+
+<!-- ORIGEN -->
+<div class="card">
+<div class="year">1960 - Origen</div>
+ARPANET
+<button onclick="toggle(this)">Ver análisis</button>
+<div class="content">
+<b>Concepto:</b><br>
+Primera red experimental de comunicación entre computadoras.<br><br>
+
+<b>✔ Ventajas:</b><br>
+• Base de Internet<br>
+• Comunicación remota innovadora<br>
+• Intercambio académico<br><br>
+
+<b>❌ Desventajas:</b><br>
+• Uso limitado (militar)<br>
+• Costos elevados<br>
+• Baja accesibilidad
+</div>
+</div>
+
+<!-- 70 -->
+<div class="card">
+<div class="year">Años 70</div>
+Protocolos TCP/IP
+<button onclick="toggle(this)">Ver análisis</button>
+<div class="content">
+<b>Concepto:</b><br>
+Se establecen estándares de comunicación entre redes.<br><br>
+
+<b>✔ Ventajas:</b><br>
+• Interoperabilidad<br>
+• Estandarización global<br>
+• Escalabilidad<br><br>
+
+<b>❌ Desventajas:</b><br>
+• Implementación compleja<br>
+• Requerimientos técnicos altos
+</div>
+</div>
+
+<!-- 80 -->
+<div class="card">
+<div class="year">Años 80</div>
+Consolidación
+<button onclick="toggle(this)">Ver análisis</button>
+<div class="content">
+<b>Concepto:</b><br>
+Expansión y adopción de redes a nivel institucional.<br><br>
+
+<b>✔ Ventajas:</b><br>
+• Mayor conectividad<br>
+• Redes empresariales<br>
+• Estabilidad creciente<br><br>
+
+<b>❌ Desventajas:</b><br>
+• Infraestructura costosa<br>
+• Acceso restringido
+</div>
+</div>
+
+<!-- 90 -->
+<div class="card">
+<div class="year">Años 90</div>
+Internet y WWW
+<button onclick="toggle(this)">Ver análisis</button>
+<div class="content">
+<b>Concepto:</b><br>
+Nacimiento de la web y acceso público a Internet.<br><br>
+
+<b>✔ Ventajas:</b><br>
+• Acceso global a información<br>
+• Comunicación masiva<br>
+• Comercio electrónico<br><br>
+
+<b>❌ Desventajas:</b><br>
+• Problemas de seguridad<br>
+• Brecha digital<br>
+• Información no regulada
+</div>
+</div>
+
+<!-- 2000 -->
+<div class="card">
+<div class="year">2000</div>
+Globalización digital
+<button onclick="toggle(this)">Ver análisis</button>
+<div class="content">
+<b>Concepto:</b><br>
+Expansión de redes sociales y conectividad mundial.<br><br>
+
+<b>✔ Ventajas:</b><br>
+• Comunicación instantánea<br>
+• Acceso a servicios digitales<br>
+• Trabajo remoto<br><br>
+
+<b>❌ Desventajas:</b><br>
+• Dependencia tecnológica<br>
+• Ciberataques<br>
+• Pérdida de privacidad
+</div>
+</div>
+
+<!-- 2010 -->
+<div class="card">
+<div class="year">2010 - Actualidad</div>
+Innovación tecnológica
+<button onclick="toggle(this)">Ver análisis</button>
+<div class="content">
+<b>Concepto:</b><br>
+Integración de tecnologías avanzadas en redes.<br><br>
+
+<b>✔ Ventajas:</b><br>
+• Alta velocidad (4G/5G)<br>
+• IoT y automatización<br>
+• Inteligencia Artificial<br><br>
+
+<b>❌ Desventajas:</b><br>
+• Riesgos de seguridad<br>
+• Dependencia global<br>
+• Costos de actualización
+</div>
+</div>
+
+<!-- FUTURO -->
+<div class="card">
+<div class="year">Futuro</div>
+Redes inteligentes
+<button onclick="toggle(this)">Ver análisis</button>
+<div class="content">
+<b>Concepto:</b><br>
+Evolución hacia redes autónomas y altamente eficientes.<br><br>
+
+<b>✔ Ventajas:</b><br>
+• Ultra velocidad (6G)<br>
+• Ciudades inteligentes<br>
+• Automatización total<br><br>
+
+<b>❌ Desventajas:</b><br>
+• Riesgos éticos<br>
+• Control tecnológico<br>
+• Desigualdad digital
+</div>
+</div>
+
+</div>
+
+<script>
+function toggle(btn) {
+    let content = btn.nextElementSibling;
+    content.classList.toggle("fade");
+
+    if (content.style.display === "block") {
+        content.style.display = "none";
+        btn.innerText = "Ver análisis";
+    } else {
+        content.style.display = "block";
+        btn.innerText = "Ocultar";
+    }
+}
+</script>
+
+</body>
+</html>

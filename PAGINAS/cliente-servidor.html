@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cliente - Servidor</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.section {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.section:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.content {
+    display: none;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 10px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 10px;
+    background: #00c6ff;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>🖥️ Arquitectura Cliente - Servidor</header>
+
+<div class="section">
+<b>📌 Concepto</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+Es un modelo donde un servidor proporciona servicios o recursos, y los clientes los solicitan a través de la red.
+</div>
+</div>
+
+<div class="section">
+<b>⚙️ Funcionamiento</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+• El cliente realiza una solicitud<br>
+• El servidor procesa la petición<br>
+• El servidor responde al cliente
+</div>
+</div>
+
+<div class="section">
+<b>🧠 Ejemplos</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+• Navegadores web<br>
+• Sistemas bancarios<br>
+• Aplicaciones online
+</div>
+</div>
+
+<div class="section">
+<b>✔ Ventajas</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+• Seguridad centralizada<br>
+• Administración sencilla<br>
+• Control de datos<br>
+• Escalabilidad
+</div>
+</div>
+
+<div class="section">
+<b>❌ Desventajas</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+• Dependencia del servidor<br>
+• Costos elevados<br>
+• Si falla el servidor, cae el sistema
+</div>
+</div>
+
+<script>
+function toggle(btn) {
+    let content = btn.nextElementSibling;
+    content.style.display = content.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

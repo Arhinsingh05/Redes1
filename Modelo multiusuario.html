@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Modelo Multiusuario</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.section {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.section:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.content {
+    display: none;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 10px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 10px;
+    background: #00c6ff;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>👥 Modelo Multiusuario</header>
+
+<div class="section">
+<b>📌 Concepto</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+El modelo multiusuario permite que múltiples usuarios accedan simultáneamente a un sistema o red, compartiendo recursos de manera controlada.
+</div>
+</div>
+
+<div class="section">
+<b>⚙️ Características</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+• Acceso simultáneo de varios usuarios<br>
+• Gestión de permisos<br>
+• Uso compartido de recursos<br>
+• Control del sistema
+</div>
+</div>
+
+<div class="section">
+<b>🧠 Ejemplos</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+• Sistemas operativos (Linux, Windows Server)<br>
+• Plataformas educativas<br>
+• Redes empresariales
+</div>
+</div>
+
+<div class="section">
+<b>✔ Ventajas</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+• Optimización de recursos<br>
+• Acceso compartido<br>
+• Mayor productividad<br>
+• Centralización del control
+</div>
+</div>
+
+<div class="section">
+<b>❌ Desventajas</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+• Riesgos de seguridad<br>
+• Posibles conflictos de acceso<br>
+• Dependencia del sistema central<br>
+• Requiere administración constante
+</div>
+</div>
+
+<script>
+function toggle(btn) {
+    let content = btn.nextElementSibling;
+    content.style.display = content.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

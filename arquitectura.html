@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Arquitectura de Redes</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.section {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.section:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.content {
+    display: none;
+    margin-top: 10px;
+}
+
+button {
+    margin-top: 10px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 10px;
+    background: #00c6ff;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>🌐 Arquitectura de Redes</header>
+
+<div class="section">
+<b>📌 Concepto</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+La arquitectura de red es el diseño estructural, funcional y organizativo de una red.
+</div>
+</div>
+
+<div class="section">
+<b>🏗️ Diseño físico</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+Distribución de dispositivos, cableado, ubicación de equipos e infraestructura.
+</div>
+</div>
+
+<div class="section">
+<b>🔗 Organización lógica</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+Segmentación, agrupación de dispositivos, flujo de información.
+</div>
+</div>
+
+<div class="section">
+<b>📡 Medios de transmisión</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+Cableado (UTP, fibra óptica) y redes inalámbricas.
+</div>
+</div>
+
+<div class="section">
+<b>⚙️ Componentes</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+Routers, switches, computadoras y dispositivos conectados.
+</div>
+</div>
+
+<div class="section">
+<b>📊 Escalabilidad</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+Capacidad de crecimiento y adaptación de la red.
+</div>
+</div>
+
+<div class="section">
+<b>🔐 Seguridad</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+Control de accesos y protección de la información.
+</div>
+</div>
+
+<div class="section">
+<b>⚡ Rendimiento</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+Velocidad, latencia y eficiencia de la red.
+</div>
+</div>
+
+<div class="section">
+<b>🧱 Redundancia</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+Sistemas de respaldo y continuidad del servicio.
+</div>
+</div>
+
+<script>
+function toggle(btn) {
+    let content = btn.nextElementSibling;
+    content.style.display = content.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

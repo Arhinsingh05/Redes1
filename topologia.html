@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Topología de Redes</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #1e3c72, #2a5298);
+    color: white;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.section {
+    background: rgba(255,255,255,0.1);
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.section:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.content {
+    display: none;
+    margin-top: 10px;
+    line-height: 1.6;
+}
+
+button {
+    margin-top: 10px;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 10px;
+    background: #00c6ff;
+    color: white;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>🌐 Topología de Redes</header>
+
+<!-- CONCEPTO -->
+<div class="section">
+<b>📌 Concepto</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+La topología de red es la forma en que se organizan y conectan los dispositivos dentro de una red, tanto a nivel físico como lógico.
+</div>
+</div>
+
+<!-- TIPOS -->
+<div class="section">
+<b>🧩 Tipos de Topología</b>
+<button onclick="toggle(this)">Ver</button>
+<div class="content">
+
+<b>⭐ Estrella:</b> Todos los dispositivos conectados a un nodo central.<br><br>
+
+<b>⭐ Bus:</b> Todos los dispositivos comparten un mismo canal.<br><br>
+
+<b>⭐ Anillo:</b> Los dispositivos se conectan en forma circular.<br><br>
+
+<b>⭐ Malla:</b> Todos los dispositivos se conectan entre sí.<br><br>
+
+<b>⭐ Árbol:</b> Estructura jerárquica en niveles.<br><br>
+
+<b>⭐ Híbrida:</b> Combinación de varias topologías.
+
+</div>
+</div>
+
+<!-- ESTRELLA -->
+<div class="section">
+<b>⭐ Topología Estrella</b>
+<button onclick="toggle(this)">Ver análisis</button>
+<div class="content">
+<b>Ejemplo:</b> Redes domésticas con router.<br><br>
+
+<b>✔ Ventajas:</b><br>
+• Fácil administración<br>
+• Si falla un nodo no afecta a otros<br><br>
+
+<b>❌ Desventajas:</b><br>
+• Dependencia del nodo central<br>
+• Mayor uso de cableado
+</div>
+</div>
+
+<!-- BUS -->
+<div class="section">
+<b>⭐ Topología Bus</b>
+<button onclick="toggle(this)">Ver análisis</button>
+<div class="content">
+<b>Ejemplo:</b> Redes antiguas en oficinas.<br><br>
+
+<b>✔ Ventajas:</b><br>
+• Bajo costo<br>
+• Fácil instalación<br><br>
+
+<b>❌ Desventajas:</b><br>
+• Colisiones de datos<br>
+• Difícil detección de fallos
+</div>
+</div>
+
+<!-- ANILLO -->
+<div class="section">
+<b>⭐ Topología Anillo</b>
+<button onclick="toggle(this)">Ver análisis</button>
+<div class="content">
+<b>Ejemplo:</b> Redes industriales.<br><br>
+
+<b>✔ Ventajas:</b><br>
+• Flujo ordenado de datos<br>
+• Sin colisiones<br><br>
+
+<b>❌ Desventajas:</b><br>
+• Si falla un nodo, afecta toda la red<br>
+• Difícil mantenimiento
+</div>
+</div>
+
+<!-- MALLA -->
+<div class="section">
+<b>⭐ Topología Malla</b>
+<button onclick="toggle(this)">Ver análisis</button>
+<div class="content">
+<b>Ejemplo:</b> Internet global.<br><br>
+
+<b>✔ Ventajas:</b><br>
+• Alta confiabilidad<br>
+• Redundancia<br><br>
+
+<b>❌ Desventajas:</b><br>
+• Costosa<br>
+• Compleja de implementar
+</div>
+</div>
+
+<!-- ARBOL -->
+<div class="section">
+<b>⭐ Topología Árbol</b>
+<button onclick="toggle(this)">Ver análisis</button>
+<div class="content">
+<b>Ejemplo:</b> Redes empresariales.<br><br>
+
+<b>✔ Ventajas:</b><br>
+• Escalable<br>
+• Organización jerárquica<br><br>
+
+<b>❌ Desventajas:</b><br>
+• Dependencia de nodos superiores<br>
+• Posibles cuellos de botella
+</div>
+</div>
+
+<!-- HIBRIDA -->
+<div class="section">
+<b>⭐ Topología Híbrida</b>
+<button onclick="toggle(this)">Ver análisis</button>
+<div class="content">
+<b>Ejemplo:</b> Redes modernas corporativas.<br><br>
+
+<b>✔ Ventajas:</b><br>
+• Flexible<br>
+• Adaptable<br><br>
+
+<b>❌ Desventajas:</b><br>
+• Compleja<br>
+• Costosa
+</div>
+</div>
+
+<script>
+function toggle(btn) {
+    let content = btn.nextElementSibling;
+    content.style.display = content.style.display === "block" ? "none" : "block";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Evolución de las Redes</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #1e3c72, #2a5298);
+    color: white;
+}
+
+/* Título */
+header {
+    text-align: center;
+    padding: 30px;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* Línea de tiempo */
+.timeline {
+    display: flex;
+    overflow-x: auto;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Tarjetas */
+.card {
+    min-width: 250px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 20px;
+    cursor: pointer;
+    transition: 0.4s;
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(255,255,255,0.2);
+}
+
+/* Año */
+.year {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Contenido oculto */
+.content {
+    display: none;
+    font-size: 14px;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+/* Botón */
+button {
+    margin-top: 10px;
+    padding: 5px 10px;
+    border: none;
+    border-radius: 10px;
+    background: #00c6ff;
+    color: white;
+    cursor: pointer;
+}
+
+/* Animación */
+.fade {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+</style>
+</head>
+
+<body>
+    <div class="presentacion"><img src="presentacion.jpg" alt="Presenatción GRupo 1">
+
+
+<audio id="sonidoTech" preload="auto" src="audio_tecnologia.mp3" type="audio/mpeg"></audio>
+
+
+<button class="btn-tech" onclick="activarExperiencia()">
+🚀 Iniciar experiencia
+</button>
+
+<div id="pantalla"></div>
+
+<style>
+.btn-tech {
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 15px;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-tech:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #00c6ff;
+}
+
+#pantalla {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background: radial-gradient(circle, rgba(0,198,255,0.3), transparent);
+    pointer-events: none;
+    transition: 0.5s;
+}
+</style>
+
+<script>
+function activarExperiencia() {
+    let audio = document.getElementById("sonidoTech");
+    let pantalla = document.getElementById("pantalla");
+
+    audio.addEventListener('click', () => {
+    audio.volume = 0.3;
+    audio.currentTime = 0;
+    audio.play().catch(error => {
+        console.log("error...",error)
+    });
+
+    })
+
+
+    pantalla.style.height = "100%";
+
+    setTimeout(() => {
+        pantalla.style.height = "0%";
+    }, 500);
+}
+</script>
+
+
+</div>
+
+
+<header>
+Redes 1
+</header>
+<Grupo 1>
+<br>
+<h1>Integrantes</h1><br>
+
+<div class="timeline">
+
+    <div class="card">
+        <div class="year">Cabrera Singh, Ma. Lorena del valle</div>
+    
+        <button onclick="toggle(this)">Ver más</button>
+        <div class="content">
+        <h2>Historia y Evolución de las Redes</h2><br>
+            • Concepto<br>
+            • Introducción<br>
+            • Evolución<br>
+            • Linea de Tiempo<br>
+            • Ventajas y Desventajas<br>
+            • Ejemplos<br>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="year">Escobar, Ricardo Miguel Ángel</div>
+        
+        <button onclick="toggle(this)">Ver más</button>
+        <div class="content">
+            <h2>Topología de Redes</h2><br>
+             • Concepto<br>
+             • Tipos de Topologías<br>
+             • Ventajas y Desventajas<br>
+             • Ejemplos<br>
+             
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="year">Romano, Juan Pablo</div>
+        
+        <button onclick="toggle(this)">Ver más</button>
+        <div class="content">
+            <h2>Arquitectura de Redes</h2><br>
+            • Concepto<br>
+            • Elementos<br>        
+            • Tipos de Arquitectura de Red<br>
+            • Ventajas y Desventajas<br>
+            • Ejemplos<br>
+
+
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="year">Romano, Reinaldo Carlos</div>
+        
+        <button onclick="toggle(this)">Ver más</button>
+        <div class="content">
+            • Modelo Multiusuario<br>
+            • Ventajas y Desventajas<br>
+            • Ejemplos<br><br>
+
+            • Cliente-Servidor<br>
+            • Ventajas y Desventajas<br>
+            • Ejemplos<br>
+        </div>
+    </div>
+
+   
+
+   
+    </div>
+
+</div>
+
+<h1>🌐 Mapa Interactivo de Redes</h1>
+
+<a href="ventajasvs-desv.html"><button>Historia</button></a>
+<a href="/topologia.html"><button>Topología</button></a>
+<a href="/arquitectura.html"><button>Arquitectura</button></a>
+<a href="/Modelo multiusuario.html"><button>Multiusuario</button></a>
+<a href="cliente-servidor.html"><button>Cliente-Servidor</button></a>
+<a href="conclusión.html"><button>Conclusión</button></a>
+
+<br><br><br>
+
+
+
+<script>
+function toggle(btn) {
+    let content = btn.nextElementSibling;
+    content.classList.toggle("fade");
+
+    if (content.style.display === "block") {
+        content.style.display = "none";
+        btn.innerText = "Ver más";
+    } else {
+        content.style.display = "block";
+        btn.innerText = "Ocultar";
+    }
+}
+</script>
+
+</body>
+</html>
